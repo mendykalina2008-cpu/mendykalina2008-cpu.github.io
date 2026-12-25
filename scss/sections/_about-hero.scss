@@ -1,0 +1,130 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.about-hero {
+  position: relative;
+  width: 100%;
+  height: 575px;
+  overflow: hidden;
+
+  @include respond-to(mobile) {
+    height: 620px;
+  }
+
+  &__media {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    // Portrait window: after -90deg it covers the hero width × 575 height.
+    width: 575px;
+    height: 100vw;
+    min-height: 1440px;
+    overflow: hidden;
+    transform: translate(-50%, -50%) rotate(-90deg);
+
+    @include respond-to(mobile) {
+      width: 620px;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 0% center;
+  }
+
+  &__card {
+    position: absolute;
+    z-index: 1;
+    top: 200px;
+    left: 70px;
+    display: flex;
+    align-items: flex-start;
+    gap: 33px;
+    width: 596px;
+    min-height: 346px;
+    padding: 35px 4px 28px 26px;
+    background-color: $color-cream-veil;
+    border-radius: 0 50px 0 50px;
+
+    @include respond-to(tablet) {
+      top: 48px;
+      left: 24px;
+      width: min(596px, calc(100% - 48px));
+      padding: 28px 20px 24px 20px;
+    }
+
+    @include respond-to(mobile) {
+      top: 16px;
+      left: 16px;
+      gap: 12px;
+      width: calc(100% - 32px);
+      min-height: 0;
+      padding: 18px 16px;
+      border-radius: 0 32px 0 32px;
+    }
+  }
+
+  &__bottle {
+    flex-shrink: 0;
+    margin-top: 29px;
+
+    @include respond-to(mobile) {
+      width: 32px;
+      height: 79px;
+      margin-top: 4px;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 0;
+    max-width: 431px;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.22;
+    color: $color-text;
+
+    @include respond-to(mobile) {
+      max-width: none;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+  }
+
+  &__text {
+    margin: 25px 0 0;
+    max-width: 481px;
+    font-size: 20px;
+    line-height: 1.24;
+    color: $color-black;
+
+    @include respond-to(tablet) {
+      max-width: none;
+    }
+
+    @include respond-to(mobile) {
+      margin-top: 8px;
+      font-size: 14px;
+    }
+  }
+}
+
+// Figma pixel-perfect nudges (desktop only)
+@media (min-width: $bp-desktop) {
+  .about-hero__title {
+    translate: 2px 1px;
+  }
+
+  .about-hero__text {
+    translate: 0 2px;
+  }
+}

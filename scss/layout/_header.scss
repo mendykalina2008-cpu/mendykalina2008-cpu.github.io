@@ -1,0 +1,173 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background-color: $color-cream;
+
+  &__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+    max-width: $container-wide;
+    height: $header-height;
+    // Figma: logo icon left 70, cart left 1308 → right inset 92
+    padding: 0 92px 0 70px;
+    margin-inline: auto;
+    box-sizing: border-box;
+
+    .logo {
+      justify-self: start;
+
+      @media (min-width: $bp-tablet + 1px) {
+        transform: translateY(-2px);
+
+        .logo__text {
+          position: relative;
+          top: 2px;
+        }
+      }
+    }
+
+    .nav {
+      justify-self: center;
+    }
+
+    .header__actions {
+      justify-self: end;
+    }
+
+    @include respond-to(tablet) {
+      padding-inline: 40px;
+      height: 88px;
+    }
+
+    @include respond-to(mobile) {
+      display: flex;
+      justify-content: space-between;
+      padding-inline: 20px;
+      height: 72px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__cart {
+    flex-shrink: 0;
+    margin-top: 12px;
+    transition: transform $transition;
+
+    @include respond-to(tablet) {
+      margin-top: 0;
+    }
+
+    &:hover {
+      transform: scale(1.06);
+    }
+
+    img {
+      width: 40px;
+      height: 40px;
+    }
+  }
+}
+
+.nav {
+  @include respond-to(mobile) {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 110;
+    width: min(320px, 85vw);
+    height: 100vh;
+    padding: 100px 32px 40px;
+    background-color: $color-cream;
+    transform: translateX(100%);
+    transition: transform $transition;
+    box-shadow: -8px 0 24px rgba($color-text, 0.08);
+
+    &.is-open {
+      transform: translateX(0);
+    }
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    // Figma: Home 510 → About 671 (gap 94), About → Articles 862 (gap 94)
+    gap: 94px;
+
+    @media (min-width: 1025px) {
+      display: block;
+      height: 0;
+    }
+
+    @include respond-to(tablet) {
+      gap: 48px;
+    }
+
+    @include respond-to(mobile) {
+      display: flex;
+      height: auto;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 28px;
+    }
+  }
+
+  &__item {
+    @media (min-width: 1025px) {
+      position: absolute;
+      top: 51px;
+    }
+
+    &:nth-child(1) {
+      @media (min-width: 1025px) {
+        left: 35.76%;
+      }
+    }
+
+    &:nth-child(2) {
+      @media (min-width: 1025px) {
+        left: 47.01%;
+      }
+    }
+
+    &:nth-child(3) {
+      @media (min-width: 1025px) {
+        left: calc(60.21% + 2px);
+        top: 50px;
+      }
+    }
+  }
+
+  &__link {
+    font-size: 20px;
+    font-weight: 400;
+    color: $color-text;
+    transition: color $transition;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-brown;
+    }
+
+    &[aria-current='page'] {
+      color: $color-brown;
+      font-weight: 500;
+    }
+
+    @include respond-to(mobile) {
+      font-size: 24px;
+    }
+  }
+}

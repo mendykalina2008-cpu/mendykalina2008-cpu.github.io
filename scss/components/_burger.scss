@@ -1,0 +1,40 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 40px;
+  height: 40px;
+  padding: 8px 6px;
+  z-index: 120;
+
+  @include respond-to(mobile) {
+    display: flex;
+  }
+
+  &__line {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: $color-brown-deep;
+    border-radius: 2px;
+    transition: transform $transition, opacity $transition;
+  }
+
+  &.is-active {
+    .burger__line:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .burger__line:nth-child(2) {
+      opacity: 0;
+    }
+
+    .burger__line:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+  }
+}

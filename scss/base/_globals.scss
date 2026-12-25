@@ -1,0 +1,176 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+#home,
+#about,
+#articles,
+#newsletter,
+#history {
+  scroll-margin-top: $header-height + 16px;
+
+  @include respond-to(mobile) {
+    scroll-margin-top: 96px;
+  }
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $section-gap;
+  padding-top: $section-gap;
+  padding-bottom: $section-gap;
+  overflow-x: hidden;
+
+  @include respond-to(mobile) {
+    gap: 48px;
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+
+  &--about,
+  &--journal {
+    padding-top: 0;
+
+    @include respond-to(mobile) {
+      padding-top: 0;
+    }
+  }
+
+  &--about {
+    @include respond-to(mobile) {
+      gap: 40px;
+    }
+  }
+
+  &--journal {
+    @include respond-to(mobile) {
+      gap: 25px;
+    }
+  }
+}
+
+body {
+  font-family: $font-sans;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: normal;
+  color: $color-text;
+  background-color: $color-white;
+  -webkit-font-smoothing: antialiased;
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+.container {
+  @include container;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba($color-text, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity $transition, visibility $transition;
+
+  &[hidden] {
+    display: block;
+  }
+
+  &.is-active {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+
+  &.is-visible {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+// Figma draws these glyphs narrower than the web font does in Chrome;
+// letter-spacing trims each one to the advance measured in the mockups.
+.g-pct {
+  letter-spacing: -0.175em;
+}
+
+.g-apos-s {
+  letter-spacing: -0.125em;
+}
+
+.g-apos-t {
+  letter-spacing: -0.05em;
+}
+
+.g-q {
+  letter-spacing: -0.04em;
+}
+
+.g-apos-ts {
+  letter-spacing: -0.025em;
+}
+
+.g-dq {
+  letter-spacing: -0.1em;
+}
+
+h1,
+h2,
+h3 {
+  .g-dq {
+    letter-spacing: -0.03em;
+  }
+
+  .g-q {
+    letter-spacing: -0.07em;
+  }
+}
+
+// Figma also tightens a closing quote that follows . or ,
+.g-dq-p {
+  letter-spacing: -0.2em;
+}
+
+// Word positions fitted to the Figma mockup. Each text line is split into
+// .ln segments with their own offset and word spacing; line breaks are fixed
+// with <br class="fl"> so this only applies at the mockup width and up.
+@media (min-width: $container-wide) {
+  .ln {
+    position: relative;
+    left: var(--lx, 0);
+    word-spacing: var(--ws, 0);
+  }
+
+  [data-fit]:has(.ln) {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: $container-wide - 1px) {
+  br.fl {
+    display: none;
+  }
+}

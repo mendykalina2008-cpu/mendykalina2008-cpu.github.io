@@ -1,0 +1,62 @@
+@use 'variables' as *;
+
+@mixin journal-frame {
+  width: min(1300px, calc(100% - 140px));
+  margin-inline: auto;
+
+  @media (max-width: $bp-tablet) {
+    width: calc(100% - 48px);
+  }
+
+  @media (max-width: $bp-mobile) {
+    width: calc(100% - 38px);
+  }
+}
+
+@mixin container($max: $container-max) {
+  width: min(#{$max}, calc(100% - 40px));
+  max-width: $max;
+  margin-inline: auto;
+
+  @media (max-width: $bp-tablet) {
+    width: calc(100% - 80px);
+  }
+
+  @media (max-width: $bp-mobile) {
+    width: calc(100% - 40px);
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == tablet {
+    @media (max-width: $bp-tablet) {
+      @content;
+    }
+  } @else if $breakpoint == mobile {
+    @media (max-width: $bp-mobile) {
+      @content;
+    }
+  } @else if $breakpoint == small {
+    @media (max-width: $bp-small) {
+      @content;
+    }
+  }
+}

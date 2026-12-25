@@ -1,0 +1,159 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.milestone {
+  display: grid;
+  grid-template-columns: 310px 450px;
+  column-gap: 20px;
+  align-items: start;
+  width: fit-content;
+  max-width: 100%;
+
+  &:focus-visible {
+    outline: 2px solid $color-brown;
+    outline-offset: 8px;
+  }
+
+  &__body {
+    padding-top: 35px;
+  }
+
+  &--end {
+    align-self: flex-end;
+    grid-template-columns: 310px 420px;
+
+    .milestone__body {
+      padding-top: 29px;
+    }
+
+    .milestone__text {
+      max-width: 400px;
+    }
+  }
+
+  &__media {
+    width: 310px;
+    height: 208px;
+    border-radius: 50px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  &__image {
+    position: absolute;
+    max-width: none;
+
+    &--1954 {
+      width: 139.26%;
+      height: 204.15%;
+      left: -17.77%;
+      top: -26.64%;
+    }
+
+    &--1988 {
+      width: 143.43%;
+      height: 216.81%;
+      left: -18.06%;
+      top: -55.53%;
+    }
+
+    &--2015 {
+      width: 126.03%;
+      height: 187.67%;
+      left: -12.16%;
+      top: 0;
+    }
+
+    &--2026 {
+      width: 117.43%;
+      height: 131.17%;
+      left: -10.83%;
+      top: -9.29%;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.15;
+    color: $color-text;
+    white-space: nowrap;
+  }
+
+  &__text {
+    margin: 8px 0 0;
+    max-width: 420px;
+    font-size: 20px;
+    line-height: 1.2;
+    color: $color-black;
+  }
+
+  @media (max-width: 1100px) {
+    align-self: stretch;
+    align-items: center;
+    width: 100%;
+    margin-top: 0;
+    grid-template-columns: minmax(120px, 42%) minmax(0, 1fr);
+    column-gap: 14px;
+
+    &__body {
+      padding-top: 0;
+    }
+
+    &--end {
+      margin-top: 0;
+
+      .milestone__body {
+        padding-top: 0;
+      }
+
+      .milestone__media {
+        order: 2;
+      }
+    }
+
+    &__media {
+      width: 100%;
+      height: 120px;
+      border-radius: 28px;
+    }
+
+    &__title {
+      font-size: 20px;
+      white-space: normal;
+    }
+
+    &__text {
+      margin-top: 6px;
+      font-size: 15px;
+    }
+  }
+}
+
+// Figma pixel-perfect nudges (desktop only)
+@media (min-width: $bp-desktop) {
+  .milestone:nth-child(1) {
+    .milestone__title {
+      translate: -2px 1px;
+    }
+
+    .milestone__text {
+      translate: -4px 1px;
+    }
+  }
+
+  .milestone:nth-child(2) {
+    .milestone__title {
+      translate: 2px 2px;
+    }
+
+    .milestone__text {
+      translate: -1px 2px;
+    }
+  }
+
+  .milestone:nth-child(3) .milestone__title {
+    translate: 2px 0;
+  }
+}

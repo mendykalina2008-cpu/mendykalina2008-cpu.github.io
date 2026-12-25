@@ -1,0 +1,32 @@
+// Colors (from Figma)
+$color-white: #ffffff;
+$color-cream: #efebdf;
+$color-cream-veil: rgba(#efebdf, 0.9);
+$color-cream-wash: rgba(#efebdf, 0.5);
+$color-footer: #e0e9d6;
+$color-text: #201010;
+$color-brown: #502010;
+$color-brown-deep: #4c2417;
+$color-black: #000000;
+$color-input-border: #d6cdbf;
+
+// Typography
+$font-sans: 'Inter', sans-serif;
+$font-script: 'Imperial Script', cursive;
+
+// Layout
+$container-max: 1300px;
+$container-wide: 1440px;
+$section-gap: 82px;
+$header-height: 112px;
+$radius-pill: 50px;
+$radius-card: 50px;
+
+// Breakpoints
+$bp-desktop: 1280px;
+$bp-tablet: 1024px;
+$bp-mobile: 768px;
+$bp-small: 480px;
+
+// Transitions
+$transition: 0.3s ease;

@@ -1,0 +1,115 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 20px;
+  color: $color-cream;
+  background-color: $color-brown-deep;
+  border-radius: $radius-pill;
+  transition: background-color $transition, transform $transition;
+
+  &:hover {
+    background-color: $color-brown;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &--primary {
+    width: 309px;
+    height: 61px;
+
+    @include respond-to(mobile) {
+      width: 100%;
+      max-width: 309px;
+      height: 54px;
+      font-size: 18px;
+    }
+  }
+
+  &--sm {
+    width: 173px;
+    height: 47px;
+    align-self: flex-end;
+  }
+
+  &--story {
+    width: 266px;
+    height: 72px;
+    margin-top: 21px;
+    margin-left: 151px;
+    padding-right: 8px;
+    background-color: $color-brown;
+    font-size: 20px;
+    font-weight: 400;
+
+    @include respond-to(tablet) {
+      margin-left: 0;
+    }
+
+    @include respond-to(mobile) {
+      width: min(220px, 100%);
+      height: 44px;
+      margin-top: 14px;
+      font-size: 15px;
+    }
+  }
+
+  &--subscribe {
+    width: 100%;
+    height: 58px;
+    background-color: $color-brown;
+    font-weight: 400;
+    font-size: 16px;
+    letter-spacing: 0.07em;
+  }
+
+  &--read {
+    width: 291px;
+    height: 57px;
+    margin-top: 27px;
+    margin-left: auto;
+    background-color: $color-footer;
+    color: $color-brown-deep;
+    font-weight: 400;
+
+    &:hover {
+      background-color: #d5e0c8;
+      color: $color-brown-deep;
+    }
+
+    @include respond-to(mobile) {
+      width: 194px;
+      height: 39px;
+      margin-top: 16px;
+      font-size: 16px;
+    }
+  }
+
+  &--farm {
+    width: auto;
+    height: 56px;
+    padding: 16px 32px;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 24px;
+
+    img {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    @include respond-to(mobile) {
+      width: 100%;
+      max-width: 280px;
+    }
+  }
+}

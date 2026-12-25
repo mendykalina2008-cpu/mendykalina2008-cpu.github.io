@@ -1,0 +1,116 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.history {
+  width: 100%;
+  margin-top: 14px;
+  background-color: $color-cream-wash;
+
+  &__frame {
+    position: relative;
+    width: min(1440px, 100%);
+    margin-inline: auto;
+    padding: 77px 70px 69px;
+    overflow: hidden;
+
+    @include respond-to(tablet) {
+      padding: 48px 40px 40px;
+    }
+
+    @media (max-width: 1100px) {
+      padding: 48px 20px 36px;
+    }
+  }
+
+  &__bubbles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    @media (max-width: 1100px) {
+      display: none;
+    }
+  }
+
+  &__bubble {
+    position: absolute;
+
+    img {
+      display: block;
+      max-width: none;
+    }
+
+    &--sage {
+      left: 901px;
+      top: 116px;
+    }
+
+    &--mist {
+      left: 1070px;
+      top: 24px;
+    }
+
+    &--brown-top {
+      left: 1051px;
+      top: 239px;
+    }
+
+    &--brown-bottom {
+      left: 204px;
+      top: 813px;
+    }
+
+    &--mist-bottom {
+      left: 70px;
+      top: 655px;
+    }
+
+    &--small {
+      left: 89px;
+      top: 876px;
+    }
+  }
+
+  &__title {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 37px 110px;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: $color-text;
+
+    @media (max-width: 1100px) {
+      margin: 0 0 24px;
+      font-size: 28px;
+    }
+  }
+
+  &__list {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+
+    > .milestone:nth-child(3) {
+      margin-top: -38px;
+
+      .milestone__body {
+        padding-top: 24px;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      gap: 24px;
+
+      > .milestone:nth-child(3) {
+        margin-top: 0;
+
+        .milestone__body {
+          padding-top: 0;
+        }
+      }
+    }
+  }
+}

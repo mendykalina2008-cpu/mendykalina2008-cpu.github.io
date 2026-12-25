@@ -1,0 +1,41 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.social {
+  display: flex;
+  align-items: center;
+  gap: 63px;
+  margin-top: 8px;
+
+  @include respond-to(mobile) {
+    gap: 28px;
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  &__link {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: $color-white;
+    transition: transform $transition;
+
+    &:hover {
+      transform: scale(1.08);
+    }
+  }
+
+  &__bg {
+    display: none;
+  }
+
+  &__icon {
+    position: relative;
+    width: 25px;
+    height: 25px;
+    object-fit: cover;
+  }
+}

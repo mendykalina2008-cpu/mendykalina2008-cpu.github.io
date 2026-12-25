@@ -1,0 +1,141 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.traditions {
+  width: 100%;
+  margin-top: 9px;
+  margin-bottom: -12px;
+
+  @include respond-to(tablet) {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 640px) minmax(0, 635px);
+    column-gap: 21px;
+    align-items: start;
+    width: min(1296px, calc(100% - 40px));
+    margin-inline: auto;
+
+    @include respond-to(tablet) {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 32px;
+      width: calc(100% - 80px);
+    }
+
+    @include respond-to(mobile) {
+      grid-template-columns: 1fr;
+      row-gap: 28px;
+      width: calc(100% - 40px);
+    }
+  }
+
+  &__media {
+    width: 100%;
+    height: 463px;
+    border-radius: $radius-card;
+    overflow: hidden;
+
+    @include respond-to(tablet) {
+      width: 100%;
+      height: 380px;
+    }
+
+    @include respond-to(mobile) {
+      height: 280px;
+      border-radius: 30px;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
+
+  &__content {
+    position: relative;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 463px;
+    // Figma: title top 55 within block
+    padding-top: 55px;
+    box-sizing: border-box;
+
+    @include respond-to(tablet) {
+      height: auto;
+      padding-top: 24px;
+      top: 0;
+    }
+
+    @include respond-to(mobile) {
+      align-items: center;
+      text-align: center;
+      padding-top: 0;
+    }
+  }
+
+  &__title {
+    margin: 0 0 12px;
+    font-size: 40px;
+    font-weight: 500;
+    color: $color-text;
+    max-width: 533px;
+
+    @include respond-to(tablet) {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    @include respond-to(mobile) {
+      font-size: 28px;
+
+      br {
+        display: none;
+      }
+    }
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.2;
+    color: $color-black;
+    max-width: 590px;
+
+    @include respond-to(tablet) {
+      margin-bottom: 32px;
+      font-size: 18px;
+    }
+
+    @include respond-to(mobile) {
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+  }
+
+  .button {
+    // Figma: button left 880 / top 309; content left 661
+    position: absolute;
+    left: 219px;
+    top: 309px;
+    margin: 0;
+
+    @include respond-to(tablet) {
+      position: static;
+      margin-left: auto;
+      margin-top: 24px;
+    }
+
+    @include respond-to(mobile) {
+      position: static;
+      margin-left: 0;
+      margin-top: 24px;
+      align-self: center;
+    }
+  }
+}

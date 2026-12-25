@@ -1,0 +1,75 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.mission {
+  width: min(1320px, calc(100% - 80px));
+  text-align: center;
+
+  @include respond-to(mobile) {
+    width: calc(100% - 40px);
+  }
+
+  &__title {
+    margin: 0 auto;
+    max-width: 1340px;
+    padding-right: 38px;
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.2;
+    color: $color-text;
+
+    @include respond-to(tablet) {
+      padding-right: 0;
+      font-size: 30px;
+    }
+
+    @include respond-to(mobile) {
+      font-size: 22px;
+    }
+  }
+
+  &__lead {
+    margin: 21px auto 0;
+    max-width: 1060px;
+    padding-left: 18px;
+    font-family: $font-script;
+    font-size: 36px;
+    line-height: 1.15;
+    color: $color-text;
+
+    @include respond-to(tablet) {
+      padding-left: 0;
+      font-size: 30px;
+    }
+
+    @include respond-to(mobile) {
+      margin-top: 12px;
+      font-size: 26px;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 40px;
+    width: min(1286px, 100%);
+    padding-left: 8px;
+    margin: 25px auto 0;
+
+    @include respond-to(mobile) {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 28px;
+      padding-left: 0;
+      margin-top: 32px;
+    }
+  }
+}
+
+// Figma pixel-perfect nudges (desktop only)
+@media (min-width: $bp-desktop) {
+  .mission__title {
+    translate: 1px 2px;
+  }
+}

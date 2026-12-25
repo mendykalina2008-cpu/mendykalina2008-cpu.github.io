@@ -1,0 +1,231 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.story {
+  @include journal-frame;
+  display: grid;
+  grid-template-columns: minmax(0, 640px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'media body'
+    'media link';
+  column-gap: 23px;
+  align-content: start;
+
+  &[hidden] {
+    display: none;
+  }
+
+  @include respond-to(tablet) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      'body'
+      'media'
+      'link';
+    row-gap: 16px;
+  }
+
+  &__media {
+    grid-area: media;
+    position: relative;
+    height: 445px;
+    overflow: hidden;
+    border-radius: $radius-card;
+
+    @include respond-to(tablet) {
+      height: 320px;
+    }
+
+    @include respond-to(mobile) {
+      height: 280px;
+      border-radius: 28px;
+    }
+  }
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: fill;
+  }
+
+  &__body {
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__link {
+    grid-area: link;
+    justify-self: end;
+    align-self: start;
+  }
+
+  &--organic &__link {
+    margin-right: 27px;
+
+    @include respond-to(tablet) {
+      margin-right: 0;
+    }
+  }
+
+  &--pasture &__title {
+    margin-bottom: 22px;
+  }
+
+  &--pasture &__link {
+    margin-top: 21px;
+  }
+
+  &--cheese &__title {
+    margin-bottom: 26px;
+  }
+
+  &--pancakes {
+    column-gap: 19px;
+  }
+
+  &--pancakes &__title {
+    margin-bottom: 32px;
+  }
+
+  &--pancakes &__link {
+    margin-right: 4px;
+
+    @include respond-to(tablet) {
+      margin-right: 0;
+    }
+  }
+
+  &--microbiome &__title {
+    margin-bottom: 30px;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin: 0 0 19px;
+    color: $color-brown-deep;
+    font-size: 24px;
+    line-height: 1;
+
+    @include respond-to(mobile) {
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+  }
+
+  &__rule {
+    width: 1px;
+    height: 16px;
+    background-color: $color-brown-deep;
+  }
+
+  &__title {
+    margin: 0 0 27px;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.22;
+    color: $color-text;
+    white-space: nowrap;
+
+    &-lead {
+      font-size: 40px;
+
+      @include respond-to(mobile) {
+        font-size: inherit;
+      }
+    }
+
+    @media (max-width: $container-wide - 1px) {
+      white-space: normal;
+
+      br {
+        display: none;
+      }
+    }
+
+    @include respond-to(mobile) {
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 20px;
+    line-height: 24px;
+    color: $color-black;
+    white-space: nowrap;
+
+    @media (max-width: $container-wide - 1px) {
+      white-space: normal;
+
+      br {
+        display: none;
+      }
+    }
+
+    @include respond-to(mobile) {
+      font-size: 16px;
+    }
+  }
+
+  @media (min-width: $bp-desktop) {
+    &__meta {
+      gap: 20px;
+      translate: 0 -2px;
+    }
+
+    &__title {
+      translate: 0 2px;
+    }
+
+    &__title-qualifier {
+      margin-inline: -4px -2px;
+    }
+
+    &--organic &__title {
+      translate: -1px 1px;
+    }
+
+    &--cheese &__meta {
+      gap: 22px;
+      translate: 0 -3px;
+    }
+
+    &--cheese &__title {
+      translate: 0 -1px;
+    }
+
+    &--pancakes &__meta {
+      gap: 22px;
+      translate: 4px 0;
+    }
+
+    &--cheese &__text,
+    &--pancakes &__text {
+      translate: 0 -2px;
+    }
+
+    &--cheese &__meta span:last-child {
+      translate: 2px 0;
+    }
+
+    &--cheese &__title-lead {
+      position: relative;
+      left: 2px;
+      top: 1px;
+    }
+
+    &--pancakes &__meta span:last-child {
+      translate: 0 -2px;
+    }
+  }
+}
